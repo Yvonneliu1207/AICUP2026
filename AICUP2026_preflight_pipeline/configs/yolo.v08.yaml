@@ -1,0 +1,32 @@
+model: yolo11n.pt
+# Offline-safe default: if local yolo11n.pt is absent, train from configs/yolo11n.yaml instead of downloading.
+allow_model_download: false
+model_fallback: configs/yolo11n.yaml
+epochs: 120
+imgsz: 768
+batch: 8
+workers: 4
+patience: 25
+optimizer: auto
+lr0: 0.01
+weight_decay: 0.0005
+close_mosaic: 10
+seed: 42
+# Moderate geometry/photometric augmentation. Robustness distortions already exist in generated images.
+hsv_h: 0.01
+hsv_s: 0.15
+hsv_v: 0.20
+degrees: 2.0
+translate: 0.05
+scale: 0.20
+shear: 0.0
+perspective: 0.0002
+fliplr: 0.5
+flipud: 0.0
+mosaic: 0.5
+mixup: 0.05
+copy_paste: 0.0
+# Evaluation operating point; sweep script should be used before fixing this for submission.
+confidence_threshold: 0.25
+iou_threshold: 0.50
+normal_fpr_target: 0.05

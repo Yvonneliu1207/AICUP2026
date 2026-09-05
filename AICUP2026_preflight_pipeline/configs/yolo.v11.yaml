@@ -1,0 +1,202 @@
+model: yolo11n.pt
+pretrained_policy: preferred
+model_fallback: configs/yolo11n.yaml
+
+# v1.1: base -> robust curriculum -> two failure-specific specialist branches -> adaptive champion selection.
+phase1_epochs: 70
+phase2_epochs: 50
+phase3_finger_epochs: 20
+phase3_snail_epochs: 20
+imgsz: 768
+batch: 8
+workers: 4
+seed: 42
+patience: 25
+weight_decay: 0.0005
+
+# Source-group split inherited from v1.0. Complete clean sources never cross train/val/unseen.
+group_split:
+  train_fraction: 0.67
+  val_fraction: 0.17
+  unseen_fraction: 0.16
+  min_groups_per_eval_split: 1
+  content_hash_groups: true
+max_normal_train_unique: 400
+
+phase1:
+  optimizer: auto
+  hsv_h: 0.01
+  hsv_s: 0.15
+  hsv_v: 0.20
+  degrees: 2.0
+  translate: 0.05
+  scale: 0.18
+  shear: 0.0
+  perspective: 0.0002
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.35
+  mixup: 0.02
+  copy_paste: 0.0
+  close_mosaic: 10
+
+phase2:
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.10
+  hsv_h: 0.005
+  hsv_s: 0.10
+  hsv_v: 0.15
+  degrees: 1.0
+  translate: 0.03
+  scale: 0.10
+  shear: 0.0
+  perspective: 0.0001
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.10
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 5
+
+# Finger-failure branch: optimize visibility/localization, not class discrimination.
+# Higher input resolution and stronger box loss target the v1.0 localization bottleneck.
+phase3_finger:
+  optimizer: AdamW
+  lr0: 0.00015
+  lrf: 0.20
+  imgsz: 896
+  batch: 6
+  box: 8.5
+  cls: 0.35
+  dfl: 1.7
+  hsv_h: 0.002
+  hsv_s: 0.04
+  hsv_v: 0.08
+  degrees: 0.35
+  translate: 0.015
+  scale: 0.035
+  shear: 0.0
+  perspective: 0.00003
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+
+# Snail-trail branch: preserve thin morphology and emphasize classification among line-like classes.
+phase3_snail:
+  optimizer: AdamW
+  lr0: 0.00015
+  lrf: 0.20
+  imgsz: 768
+  batch: 8
+  box: 6.5
+  cls: 0.80
+  dfl: 1.5
+  hsv_h: 0.002
+  hsv_s: 0.04
+  hsv_v: 0.08
+  degrees: 0.35
+  translate: 0.015
+  scale: 0.035
+  shear: 0.0
+  perspective: 0.00003
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+
+phase1_min_weak_keep: 0.55
+hard_class_repeats:
+  finger_failure: 4
+  snail_trail: 3
+  hotspot: 3
+  micro_crack: 2
+  broken_cell: 2
+weak_repeat: 2
+very_weak_keep: 0.45
+very_weak_repeat: 3
+hard_negative_repeat: 2
+hard_negative_focus: [noise, affine, blur, illumination_gradient, vignetting, banding]
+
+# Static finger-localization curriculum.
+finger_localization_curriculum:
+  target_class: finger_failure
+  base_repeat: 4
+  weak_repeat: 6
+  small_scale_threshold: 0.80
+  small_scale_repeat: 6
+  small_bbox_max_dim_px: 48
+  small_bbox_repeat: 7
+  hard_degradations: [blur, downsample, noise, affine]
+  hard_degradation_bonus: 2
+  other_class_repeat: 1
+  normal_fraction: 0.30
+
+# Static snail classification curriculum includes both positive and contrastive morphology classes.
+snail_classification_curriculum:
+  target_class: snail_trail
+  class_repeats:
+    snail_trail: 6
+    micro_crack: 3
+    finger_failure: 3
+  weak_snail_repeat: 7
+  mixed_snail_repeat: 7
+  other_class_repeat: 1
+  normal_fraction: 0.25
+  confusion_classes: [snail_trail, micro_crack, finger_failure]
+
+# Dynamic mining runs on unique training examples using the Phase-2 model.
+failure_mining:
+  enabled: true
+  min_prediction_conf: 0.03
+  match_iou: 0.30
+  finger:
+    hard_iou: 0.50
+    hard_extra_repeat: 4
+  snail:
+    min_correct_conf: 0.60
+    hard_extra_repeat: 4
+    include_localization_misses: false
+
+annotation_context_px:
+  finger_failure: [6, 8]
+  snail_trail: [5, 6]
+  micro_crack: [4, 4]
+  solder_failure: [3, 3]
+
+# Adaptive selection is performed using VAL only. UNSEEN is report-only.
+model_selection:
+  normal_fpr_target: 0.05
+  max_overall_e2e_regression_pp: 1.5
+  match_iou: 0.30
+  include_map50_95: true
+  map_imgsz: 768
+  map_batch: 8
+  score_weights:
+    overall_e2e: 0.25
+    fine_line_e2e: 0.15
+    finger_localization: 0.18
+    snail_cls_localized: 0.18
+    map50_95: 0.10
+    mean_iou: 0.09
+    normal_specificity: 0.05
+  tie_break_order: [overall_e2e, normal_specificity, mean_iou]
+
+# Final champion threshold calibration, again using VAL only.
+confidence_threshold: 0.30
+iou_threshold: 0.50
+normal_fpr_target: 0.05
+normal_fpr_strict_target: 0.02
+calibration_split: val
+sweep_thresholds: [0.03, 0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.25, 0.30, 0.40, 0.50]
+
+mixed_matrix:
+  enabled: true
+  repeats_per_pair: 2
+  secondary_strength: 0.35
+  seed: 1142

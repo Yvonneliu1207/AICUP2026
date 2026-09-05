@@ -1,0 +1,143 @@
+run:
+  run_id: local_qwen_v06_robustness
+  output_dir: runs
+  seed: 42
+  cache: true
+  max_retries: 1
+dataset:
+  input_dir: null
+  bootstrap_count: 12
+  image_size:
+  - 768
+  - 512
+  grid:
+  - 6
+  - 12
+generation:
+  count: 300
+  train_ratio: 0.8
+  classes:
+  - micro_crack
+  - dead_cell
+  - finger_failure
+  - pid
+  - hotspot
+  - broken_cell
+  - solder_failure
+  - snail_trail
+  - delamination
+  - discoloration
+  robustness:
+    enabled: true
+    weak_defect_probability: 0.4
+    weak_defect_keep_range:
+    - 0.3
+    - 0.7
+    local_scale_choices:
+    - 0.6
+    - 0.75
+    - 0.9
+    - 1.0
+    - 1.2
+    - 1.4
+    blur_probability: 0.25
+    blur_sigma_range:
+    - 0.6
+    - 1.8
+    noise_probability: 0.3
+    noise_std_range:
+    - 1.5
+    - 6.5
+    gamma_probability: 0.25
+    gamma_range:
+    - 0.72
+    - 1.35
+    downsample_probability: 0.18
+    downsample_factor_range:
+    - 0.45
+    - 0.75
+    jpeg_probability: 0.18
+    jpeg_quality_min: 55
+    jpeg_quality_max: 88
+    mixed_defect_probability: 0.16
+    secondary_strength_range:
+    - 0.25
+    - 0.55
+    hard_negative_count: 40
+    illumination_gradient_probability: 0.35
+    illumination_gradient_strength_range:
+    - 0.04
+    - 0.18
+    vignetting_probability: 0.22
+    vignetting_strength_range:
+    - 0.04
+    - 0.16
+    banding_probability: 0.2
+    banding_amplitude_range:
+    - 1.0
+    - 5.0
+    affine_probability: 0.25
+    affine_rotation_deg_range:
+    - -1.5
+    - 1.5
+    affine_translate_fraction_range:
+    - 0.0
+    - 0.018
+    affine_scale_range:
+    - 0.985
+    - 1.015
+    hard_negative_smudge_probability: 0.38
+    hard_negative_smudge_count_range:
+    - 1
+    - 4
+    hard_negative_smudge_strength_range:
+    - 6.0
+    - 24.0
+quality:
+  min_score: 0.5
+  duplicate_hamming: -1
+  roi_padding_ratio: 1.5
+  roi_min_context_px: 28
+  roi_output_size: 384
+  min_accepted_per_class: 20
+  max_regeneration_rounds: 3
+  regenerate_batch_size: 8
+  fail_on_quota_shortfall: false
+  vlm:
+    mode: openai_compatible
+    base_url: http://127.0.0.1:8080/v1
+    model: Qwen3-VL-30B-A3B-Instruct
+    auto_detect_model: true
+    api_key: EMPTY
+    connect_timeout_seconds: 10
+    timeout_seconds: 900
+    request_retries: 2
+    disable_thinking: true
+    temperature: 0.0
+    max_tokens: 500
+rag:
+  top_k: 3
+detector:
+  anomaly_threshold: 18.0
+  n_estimators: 180
+  max_depth: 8
+root_cause:
+  top_k: 3
+  abstain_threshold: 0.2
+  vlm:
+    mode: openai_compatible
+    base_url: http://127.0.0.1:8080/v1
+    model: Qwen3-VL-30B-A3B-Instruct
+    auto_detect_model: true
+    api_key: EMPTY
+    connect_timeout_seconds: 10
+    timeout_seconds: 900
+    request_retries: 2
+    disable_thinking: true
+    temperature: 0.0
+    max_tokens: 900
+evaluation:
+  pass_conditions:
+    min_evaluated: 8
+    min_class_accuracy: 0.6
+    min_detection_recall_iou_0_3: 0.6

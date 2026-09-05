@@ -1,0 +1,242 @@
+model: yolo11n.pt
+pretrained_policy: preferred
+model_fallback: configs/yolo11n.yaml
+phase1_epochs: 70
+phase2_epochs: 50
+phase3_finger_epochs: 20
+phase3_snail_epochs: 20
+imgsz: 768
+batch: 8
+workers: 4
+seed: 42
+patience: 25
+weight_decay: 0.0005
+group_split:
+  train_fraction: 0.67
+  val_fraction: 0.17
+  unseen_fraction: 0.16
+  min_groups_per_eval_split: 1
+  content_hash_groups: true
+max_normal_train_unique: 400
+phase1:
+  optimizer: auto
+  hsv_h: 0.01
+  hsv_s: 0.15
+  hsv_v: 0.2
+  degrees: 2.0
+  translate: 0.05
+  scale: 0.18
+  shear: 0.0
+  perspective: 0.0002
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.35
+  mixup: 0.02
+  copy_paste: 0.0
+  close_mosaic: 10
+phase2:
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.1
+  hsv_h: 0.005
+  hsv_s: 0.1
+  hsv_v: 0.15
+  degrees: 1.0
+  translate: 0.03
+  scale: 0.1
+  shear: 0.0
+  perspective: 0.0001
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.1
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 5
+phase3_finger:
+  optimizer: AdamW
+  lr0: 0.00015
+  lrf: 0.2
+  imgsz: 896
+  batch: 6
+  box: 8.5
+  cls: 0.35
+  dfl: 1.7
+  hsv_h: 0.002
+  hsv_s: 0.04
+  hsv_v: 0.08
+  degrees: 0.35
+  translate: 0.015
+  scale: 0.035
+  shear: 0.0
+  perspective: 3.0e-05
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+phase3_snail:
+  optimizer: AdamW
+  lr0: 0.00015
+  lrf: 0.2
+  imgsz: 768
+  batch: 8
+  box: 6.5
+  cls: 0.8
+  dfl: 1.5
+  hsv_h: 0.002
+  hsv_s: 0.04
+  hsv_v: 0.08
+  degrees: 0.35
+  translate: 0.015
+  scale: 0.035
+  shear: 0.0
+  perspective: 3.0e-05
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+phase1_min_weak_keep: 0.55
+hard_class_repeats:
+  finger_failure: 4
+  snail_trail: 3
+  hotspot: 3
+  micro_crack: 2
+  broken_cell: 2
+weak_repeat: 2
+very_weak_keep: 0.45
+very_weak_repeat: 3
+hard_negative_repeat: 2
+hard_negative_focus:
+- noise
+- affine
+- blur
+- illumination_gradient
+- vignetting
+- banding
+finger_localization_curriculum:
+  target_class: finger_failure
+  base_repeat: 4
+  weak_repeat: 6
+  small_scale_threshold: 0.8
+  small_scale_repeat: 6
+  small_bbox_max_dim_px: 48
+  small_bbox_repeat: 7
+  hard_degradations:
+  - blur
+  - downsample
+  - noise
+  - affine
+  hard_degradation_bonus: 2
+  other_class_repeat: 1
+  normal_fraction: 0.3
+snail_classification_curriculum:
+  target_class: snail_trail
+  class_repeats:
+    snail_trail: 6
+    micro_crack: 3
+    finger_failure: 3
+  weak_snail_repeat: 7
+  mixed_snail_repeat: 7
+  other_class_repeat: 1
+  normal_fraction: 0.25
+  confusion_classes:
+  - snail_trail
+  - micro_crack
+  - finger_failure
+failure_mining:
+  enabled: true
+  min_prediction_conf: 0.03
+  match_iou: 0.3
+  finger:
+    hard_iou: 0.5
+    hard_extra_repeat: 4
+  snail:
+    min_correct_conf: 0.6
+    hard_extra_repeat: 4
+    include_localization_misses: false
+annotation_context_px:
+  finger_failure:
+  - 6
+  - 8
+  snail_trail:
+  - 5
+  - 6
+  micro_crack:
+  - 4
+  - 4
+  solder_failure:
+  - 3
+  - 3
+model_selection:
+  normal_fpr_target: 0.05
+  max_overall_e2e_regression_pp: 1.5
+  match_iou: 0.3
+  include_map50_95: true
+  map_batch: 8
+  score_weights:
+    overall_e2e: 0.24
+    fine_line_e2e: 0.14
+    finger_localization: 0.18
+    snail_cls_localized: 0.2
+    map50_95: 0.1
+    mean_iou: 0.09
+    normal_specificity: 0.05
+  tie_break_order:
+  - overall_e2e
+  - normal_specificity
+  - mean_iou
+  fold_count: 3
+  stability_penalty: 0.35
+  stability_weight: 0.4
+  native_inference_resolution: true
+confidence_threshold: 0.3
+iou_threshold: 0.5
+normal_fpr_target: 0.05
+normal_fpr_strict_target: 0.02
+calibration_split: val
+sweep_thresholds:
+- 0.03
+- 0.05
+- 0.08
+- 0.1
+- 0.12
+- 0.15
+- 0.18
+- 0.2
+- 0.25
+- 0.3
+- 0.4
+- 0.5
+mixed_matrix:
+  enabled: true
+  repeats_per_pair: 2
+  secondary_strength: 0.35
+  seed: 1142
+resolution_contract:
+  explicit_predict_imgsz: true
+  candidate_native_imgsz: true
+  forbid_implicit_ultralytics_default: true
+pairwise_reclassifier:
+  enabled: true
+  classes:
+  - finger_failure
+  - micro_crack
+  - snail_trail
+  crop_size: 96
+  crop_context_scale: 1.8
+  min_crop_px: 48
+  clahe_clip: 2.0
+  svm_kernel: rbf
+  svm_c: 3.0
+  svm_gamma: scale
+  min_reclass_probability: 0.58
+  only_reclassify_fine_line_predictions: true
+  augment_repeats: 4
+  probability_thresholds:
+  - 0.5
+  - 0.58
+  - 0.65
+  - 0.72

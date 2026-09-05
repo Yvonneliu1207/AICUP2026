@@ -1,0 +1,23 @@
+{
+  "version": "v0.5 user-observed Qwen3-VL synthetic golden baseline",
+  "initial_total": 100,
+  "regenerated_total": 0,
+  "total_evaluated": 100,
+  "accepted": 100,
+  "rejected": 0,
+  "acceptance_rate": 1.0,
+  "quota_satisfied": true,
+  "class_acceptance_rate": {
+    "broken_cell": 1.0,
+    "dead_cell": 1.0,
+    "delamination": 1.0,
+    "discoloration": 1.0,
+    "finger_failure": 1.0,
+    "hotspot": 1.0,
+    "micro_crack": 1.0,
+    "pid": 1.0,
+    "snail_trail": 1.0,
+    "solder_failure": 1.0
+  },
+  "notes": "Transcribed from the user's actual local Qwen3-VL v0.5 report; this is a non-robust synthetic reference baseline."
+}

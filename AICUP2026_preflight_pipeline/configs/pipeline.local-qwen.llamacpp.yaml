@@ -1,0 +1,75 @@
+run:
+  run_id: local_qwen_llamacpp_preflight
+  output_dir: runs
+  seed: 42
+  cache: true
+  max_retries: 1
+
+dataset:
+  input_dir: null
+  bootstrap_count: 12
+  image_size: [768, 512]
+  grid: [6, 12]
+
+generation:
+  count: 100
+  train_ratio: 0.8
+  classes: [micro_crack, dead_cell, finger_failure, pid, hotspot, broken_cell, solder_failure, snail_trail, delamination, discoloration]
+
+quality:
+  min_score: 0.50
+  duplicate_hamming: -1
+  # VLM receives the full image plus an enlarged ROI crop.
+  roi_padding_ratio: 1.5
+  roi_min_context_px: 28
+  roi_output_size: 384
+  # Prevent class collapse: regenerate only classes below this accepted quota.
+  min_accepted_per_class: 5
+  max_regeneration_rounds: 2
+  regenerate_batch_size: 4
+  fail_on_quota_shortfall: false
+  vlm:
+    mode: openai_compatible
+    # llama.cpp's default server port is 8080.
+    base_url: http://127.0.0.1:8080/v1
+    # With auto_detect_model=true, the single ID from GET /v1/models wins.
+    model: Qwen3-VL-30B-A3B-Instruct
+    auto_detect_model: true
+    api_key: EMPTY
+    connect_timeout_seconds: 10
+    timeout_seconds: 900
+    request_retries: 2
+    disable_thinking: true
+    temperature: 0.0
+    max_tokens: 500
+
+rag:
+  top_k: 3
+
+detector:
+  anomaly_threshold: 18.0
+  n_estimators: 180
+  max_depth: 8
+
+root_cause:
+  top_k: 3
+  # Preflight-only value so the RCA path can be exercised; recalibrate on real validation data.
+  abstain_threshold: 0.20
+  vlm:
+    mode: openai_compatible
+    base_url: http://127.0.0.1:8080/v1
+    model: Qwen3-VL-30B-A3B-Instruct
+    auto_detect_model: true
+    api_key: EMPTY
+    connect_timeout_seconds: 10
+    timeout_seconds: 900
+    request_retries: 2
+    disable_thinking: true
+    temperature: 0.0
+    max_tokens: 900
+
+evaluation:
+  pass_conditions:
+    min_evaluated: 8
+    min_class_accuracy: 0.60
+    min_detection_recall_iou_0_3: 0.60

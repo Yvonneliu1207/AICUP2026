@@ -1,0 +1,64 @@
+run:
+  run_id: local_qwen_vllm_preflight
+  output_dir: runs
+  seed: 42
+  cache: true
+  max_retries: 1
+
+dataset:
+  input_dir: null
+  bootstrap_count: 12
+  image_size: [768, 512]
+  grid: [6, 12]
+
+generation:
+  count: 100
+  train_ratio: 0.8
+  classes: [micro_crack, dead_cell, finger_failure, pid, hotspot, broken_cell, solder_failure, snail_trail, delamination, discoloration]
+
+quality:
+  min_score: 0.50
+  duplicate_hamming: -1
+  vlm:
+    mode: openai_compatible
+    # vLLM's OpenAI-compatible server normally listens on port 8000.
+    base_url: http://127.0.0.1:8000/v1
+    model: Qwen/Qwen3-VL-30B-A3B-Instruct
+    auto_detect_model: true
+    api_key: EMPTY
+    connect_timeout_seconds: 10
+    timeout_seconds: 900
+    request_retries: 2
+    disable_thinking: true
+    temperature: 0.0
+    max_tokens: 500
+
+rag:
+  top_k: 3
+
+detector:
+  anomaly_threshold: 18.0
+  n_estimators: 180
+  max_depth: 8
+
+root_cause:
+  top_k: 3
+  abstain_threshold: 0.45
+  vlm:
+    mode: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model: Qwen/Qwen3-VL-30B-A3B-Instruct
+    auto_detect_model: true
+    api_key: EMPTY
+    connect_timeout_seconds: 10
+    timeout_seconds: 900
+    request_retries: 2
+    disable_thinking: true
+    temperature: 0.0
+    max_tokens: 900
+
+evaluation:
+  pass_conditions:
+    min_evaluated: 8
+    min_class_accuracy: 0.60
+    min_detection_recall_iou_0_3: 0.60

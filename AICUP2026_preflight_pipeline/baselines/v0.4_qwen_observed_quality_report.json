@@ -1,0 +1,82 @@
+{
+  "baseline": "v0.4_10class_real_qwen_observed",
+  "note": "Captured from user's Qwen3-VL report. Use only as historical comparison; regenerate v0.5 on the same machine for controlled comparison.",
+  "initial_total": 100,
+  "regenerated_total": 4,
+  "total_evaluated": 104,
+  "accepted": 98,
+  "rejected": 6,
+  "acceptance_rate": 0.9423076923076923,
+  "class_stats": {
+    "broken_cell": {
+      "evaluated": 15,
+      "accepted": 9,
+      "rejected": 6,
+      "acceptance_rate": 0.6,
+      "rejection_reasons": {
+        "vlm_label_mismatch": 4,
+        "vlm_quality_not_ok": 2,
+        "vlm_unknown": 2
+      },
+      "rejected_vlm_predictions": {
+        "finger_failure": 1,
+        "micro_crack": 3,
+        "unknown": 2
+      }
+    },
+    "dead_cell": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "delamination": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "discoloration": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "finger_failure": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "hotspot": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "micro_crack": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "pid": {
+      "evaluated": 9,
+      "accepted": 9,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "snail_trail": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    },
+    "solder_failure": {
+      "evaluated": 10,
+      "accepted": 10,
+      "rejected": 0,
+      "acceptance_rate": 1.0
+    }
+  }
+}

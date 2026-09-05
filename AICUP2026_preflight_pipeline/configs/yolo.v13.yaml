@@ -1,0 +1,190 @@
+model: yolo11n.pt
+pretrained_policy: preferred
+model_fallback: configs/yolo11n.yaml
+phase1_epochs: 70
+phase2_epochs: 50
+phase3_weak_epochs: 25
+imgsz: 768
+batch: 8
+workers: 4
+seed: 42
+patience: 25
+weight_decay: 0.0005
+
+group_split:
+  train_fraction: 0.67
+  val_fraction: 0.17
+  unseen_fraction: 0.16
+  min_groups_per_eval_split: 1
+  content_hash_groups: true
+
+max_normal_train_unique: 400
+phase1_min_weak_keep: 0.55
+hard_class_repeats:
+  finger_failure: 4
+  snail_trail: 3
+  hotspot: 3
+  micro_crack: 2
+  broken_cell: 2
+weak_repeat: 2
+very_weak_keep: 0.45
+very_weak_repeat: 3
+hard_negative_repeat: 2
+hard_negative_focus: [noise, affine, blur, illumination_gradient, vignetting, banding]
+
+phase1:
+  optimizer: auto
+  hsv_h: 0.01
+  hsv_s: 0.15
+  hsv_v: 0.20
+  degrees: 2.0
+  translate: 0.05
+  scale: 0.18
+  shear: 0.0
+  perspective: 0.0002
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.35
+  mixup: 0.02
+  copy_paste: 0.0
+  close_mosaic: 10
+
+phase2:
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.1
+  hsv_h: 0.005
+  hsv_s: 0.10
+  hsv_v: 0.15
+  degrees: 1.0
+  translate: 0.03
+  scale: 0.10
+  shear: 0.0
+  perspective: 0.0001
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.10
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 5
+
+# v1.3 detector branch: new weak-signal variants, not duplicate-only oversampling.
+phase3_weak:
+  optimizer: AdamW
+  lr0: 0.00020
+  lrf: 0.2
+  imgsz: 768
+  batch: 8
+  box: 8.0
+  cls: 0.40
+  dfl: 1.70
+  hsv_h: 0.002
+  hsv_s: 0.04
+  hsv_v: 0.06
+  degrees: 0.25
+  translate: 0.01
+  scale: 0.03
+  shear: 0.0
+  perspective: 0.00002
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+
+weak_signal_curriculum:
+  include_all_train_defects_once: true
+  target_classes: [finger_failure]
+  target_class_variants: 3
+  very_weak_keep_threshold: 0.45
+  very_weak_variants: 3
+  weak_keep_threshold: 0.60
+  weak_variants: 2
+  small_scale_threshold: 0.80
+  small_scale_variants: 2
+  hard_degradations: [blur, downsample, noise]
+  hard_degradation_bonus: 1
+  max_variants_per_sample: 4
+  normal_fraction: 0.50
+  attenuation_alpha_range: [0.48, 0.78]
+  blur_sigma_range: [0.25, 1.05]
+  downsample_probability: 0.45
+  downsample_scale_range: [0.65, 0.90]
+  gamma_range: [0.92, 1.08]
+  roi_noise_std_range: [0.0, 2.0]
+
+annotation_context_px:
+  finger_failure: [6, 8]
+  snail_trail: [5, 6]
+  micro_crack: [4, 4]
+  solder_failure: [3, 3]
+
+# Learned two-view context expert. The detector box is unchanged; only fine-line class labels may be gated/reclassified.
+context_expert:
+  enabled: true
+  classes: [finger_failure, micro_crack, snail_trail]
+  input_size: 224
+  context_scale: 3.20
+  tight_scale: 1.40
+  min_crop_px: 56
+  internal_dev_group_fraction: 0.20
+  epochs: 35
+  batch: 32
+  lr: 0.001
+  weight_decay: 0.0002
+  early_stop_patience: 7
+  label_smoothing: 0.05
+  dropout: 0.20
+  seed: 3142
+  augment:
+    horizontal_flip_probability: 0.50
+    vertical_flip_probability: 0.15
+    contrast_range: [0.85, 1.15]
+    brightness_delta: 0.08
+    gamma_range: [0.85, 1.15]
+    gaussian_noise_std: 0.025
+    blur_probability: 0.20
+  min_probability_candidates: [0.70, 0.80, 0.88]
+  min_margin_candidates: [0.10, 0.20, 0.30]
+  detector_confidence_ceiling_candidates: [0.65, 0.80, 1.00]
+  only_reclassify_fine_line_predictions: true
+
+model_selection:
+  normal_fpr_target: 0.05
+  max_overall_e2e_regression_pp: 1.5
+  match_iou: 0.3
+  include_map50_95: true
+  map_batch: 8
+  score_weights:
+    overall_e2e: 0.24
+    fine_line_e2e: 0.16
+    finger_localization: 0.18
+    snail_cls_localized: 0.20
+    very_weak_e2e: 0.10
+    map50_95: 0.05
+    mean_iou: 0.04
+    normal_specificity: 0.03
+  tie_break_order: [overall_e2e, very_weak_e2e, normal_specificity, mean_iou]
+  fold_count: 3
+  stability_penalty: 0.35
+  stability_weight: 0.40
+  native_inference_resolution: true
+
+confidence_threshold: 0.30
+iou_threshold: 0.50
+normal_fpr_target: 0.05
+normal_fpr_strict_target: 0.02
+calibration_split: val
+sweep_thresholds: [0.03, 0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.25, 0.30, 0.40, 0.50]
+
+mixed_matrix:
+  enabled: true
+  repeats_per_pair: 2
+  secondary_strength: 0.35
+  seed: 1242
+
+resolution_contract:
+  explicit_predict_imgsz: true
+  candidate_native_imgsz: true
+  forbid_implicit_ultralytics_default: true

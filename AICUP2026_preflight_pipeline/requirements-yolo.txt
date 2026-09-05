@@ -1,0 +1,3 @@
+-r requirements.txt
+# Pin the tested Ultralytics behavior family for reproducible v0.9 training.
+ultralytics>=8.4.126,<8.5.0

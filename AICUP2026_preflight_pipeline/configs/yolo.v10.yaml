@@ -1,0 +1,137 @@
+model: yolo11n.pt
+pretrained_policy: preferred
+model_fallback: configs/yolo11n.yaml
+
+# v1.0: base learning -> robust curriculum -> fine-line confusion fine-tuning.
+phase1_epochs: 70
+phase2_epochs: 50
+phase3_epochs: 25
+imgsz: 768
+batch: 8
+workers: 4
+seed: 42
+patience: 25
+weight_decay: 0.0005
+
+# Source-group split. A source clean panel belongs to exactly one split.
+# With 18 clean panels this resolves to 12 train / 3 val / 3 unseen groups.
+group_split:
+  train_fraction: 0.67
+  val_fraction: 0.17
+  unseen_fraction: 0.16
+  min_groups_per_eval_split: 1
+  content_hash_groups: true
+max_normal_train_unique: 400
+
+phase1:
+  optimizer: auto
+  hsv_h: 0.01
+  hsv_s: 0.15
+  hsv_v: 0.20
+  degrees: 2.0
+  translate: 0.05
+  scale: 0.18
+  shear: 0.0
+  perspective: 0.0002
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.35
+  mixup: 0.02
+  copy_paste: 0.0
+  close_mosaic: 10
+
+phase2:
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.10
+  hsv_h: 0.005
+  hsv_s: 0.10
+  hsv_v: 0.15
+  degrees: 1.0
+  translate: 0.03
+  scale: 0.10
+  shear: 0.0
+  perspective: 0.0001
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.10
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 5
+
+# Phase 3 protects fine-line morphology and uses samples mined after phase 2.
+phase3:
+  optimizer: AdamW
+  lr0: 0.0002
+  lrf: 0.20
+  hsv_h: 0.003
+  hsv_s: 0.06
+  hsv_v: 0.10
+  degrees: 0.5
+  translate: 0.02
+  scale: 0.05
+  shear: 0.0
+  perspective: 0.00005
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 0
+
+phase1_min_weak_keep: 0.55
+hard_class_repeats:
+  finger_failure: 4
+  snail_trail: 3
+  hotspot: 3
+  micro_crack: 2
+  broken_cell: 2
+weak_repeat: 2
+very_weak_keep: 0.45
+very_weak_repeat: 3
+hard_negative_repeat: 2
+hard_negative_focus:
+  - noise
+  - affine
+  - blur
+  - illumination_gradient
+  - vignetting
+  - banding
+
+# Static fine-line replay before dynamic confusion mining.
+fine_line_classes: [finger_failure, micro_crack, snail_trail]
+fine_line_repeats:
+  finger_failure: 4
+  micro_crack: 4
+  snail_trail: 5
+fine_line_other_class_repeat: 1
+fine_line_normal_fraction: 0.35
+
+# Dynamic phase-2 hard-confusion mining used to extend the phase-3 dataset.
+confusion_mining:
+  enabled: true
+  min_prediction_conf: 0.03
+  match_iou: 0.30
+  min_correct_conf: 0.55
+  hard_extra_repeat: 3
+
+annotation_context_px:
+  finger_failure: [6, 8]
+  snail_trail: [5, 6]
+  micro_crack: [4, 4]
+  solder_failure: [3, 3]
+
+# Calibration is selected on val groups only. Unseen groups are never used to choose threshold.
+confidence_threshold: 0.15
+iou_threshold: 0.50
+normal_fpr_target: 0.05
+normal_fpr_strict_target: 0.02
+calibration_split: val
+sweep_thresholds: [0.03, 0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.25, 0.30, 0.40, 0.50]
+
+# Systematic unseen-background mixed-defect benchmark.
+mixed_matrix:
+  enabled: true
+  repeats_per_pair: 2
+  secondary_strength: 0.35
+  seed: 1042

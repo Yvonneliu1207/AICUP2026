@@ -1,0 +1,84 @@
+digraph AICUPPipeline {
+  graph [
+    rankdir=TB,
+    compound=true,
+    newrank=true,
+    bgcolor="white",
+    pad="0.28",
+    nodesep="0.42",
+    ranksep="0.70",
+    splines=polyline,
+    fontname="Noto Sans CJK TC",
+    fontsize=18,
+    labelloc="t",
+    label="AI CUP 2026 太陽能板瑕疵檢測｜Preflight Pipeline + Multi-Agent Orchestration"
+  ];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=11,
+        margin="0.14,0.10", color="#44546A", fillcolor="#F7F9FC", penwidth=1.2];
+  edge [fontname="Noto Sans CJK TC", fontsize=9, color="#5B6573", arrowsize=0.75, penwidth=1.1];
+
+  subgraph cluster_control {
+    label="Control Plane｜DAG Orchestrator";
+    color="#7B8DA6"; style="rounded,dashed"; bgcolor="#F7F9FC";
+    orchestrator [label="Pipeline Orchestrator\n拓樸排序｜快取｜重試｜Agent 調度", fillcolor="#DCE6F1", penwidth=1.8];
+    runctx [label="Run Context\nrun_id｜config｜artifact lineage", fillcolor="#E8EEF7"];
+    observability [label="Observability\nevents.jsonl｜stage status｜metrics", fillcolor="#E8EEF7"];
+    policy [label="Policy / Gate\n品質門檻｜abstain｜pass/fail", fillcolor="#FFF2CC"];
+    { rank=same; orchestrator; runctx; observability; policy; }
+    orchestrator -> runctx [dir=both];
+    orchestrator -> observability;
+    orchestrator -> policy;
+  }
+
+  subgraph cluster_offline {
+    label="離線資料生成與訓練鏈";
+    color="#70AD47"; style="rounded"; bgcolor="#FBFDF9";
+    source [label="少量真實資料\n或 Mock EL 面板", fillcolor="#E2F0D9"];
+    a1 [label="A1 Data Steward Agent\nSchema｜EDA｜Split", fillcolor="#E2F0D9"];
+    a2 [label="A2 Generator Agent\nCut-Paste｜Poisson｜Procedural\nDiffusion / ControlNet Adapter", fillcolor="#E2F0D9"];
+    a3 [label="A3 Quality Agent\n幾何｜對比｜重複檢查\nQwen3-VL 自洽判讀", fillcolor="#FFF2CC"];
+    accepted [label="Accepted Dataset\nimage + mask + COCO + JSONL", fillcolor="#E2F0D9", penwidth=1.8];
+    { rank=same; source; a1; a2; a3; accepted; }
+    source -> a1 -> a2 -> a3 -> accepted;
+
+    a4 [label="A4 Detector Trainer Agent\nSmoke RF / YOLO / RT-DETR", fillcolor="#DDEBF7"];
+    a5 [label="A5 VLM Tuning Agent\nICL Dataset / QLoRA Adapter", fillcolor="#DDEBF7"];
+    kb [label="PV 失效知識種子\n徵象 → 成因 → 鑑別點", fillcolor="#FCE4D6"];
+    a6 [label="A6 RAG Builder Agent\nEmbedding / Vector Index", fillcolor="#FCE4D6"];
+    { rank=same; a4; a5; kb; a6; }
+    accepted -> a4;
+    accepted -> a5;
+    kb -> a6;
+  }
+
+  subgraph cluster_online {
+    label="逐圖推論、根因與提交鏈";
+    color="#5B9BD5"; style="rounded"; bgcolor="#FAFCFE";
+    test [label="測試影像", fillcolor="#DDEBF7"];
+    a7 [label="A7 Detection Agent\nproposals｜bbox｜confidence", fillcolor="#DDEBF7"];
+    a8 [label="A8 Retrieval Agent\n相似標註 + 失效知識 Top-K", fillcolor="#FCE4D6"];
+    { rank=same; test; a7; a8; }
+    test -> a7 -> a8;
+
+    a9 [label="A9 RCA / VLM Agent\n分類｜證據｜根因｜替代假設", fillcolor="#DDEBF7"];
+    a10 [label="A10 Calibration Agent\n雙路投票｜信心校準｜abstain", fillcolor="#FFF2CC"];
+    output [label="結構化輸出\nJSON + grounding overlay", fillcolor="#E2F0D9", penwidth=1.8];
+    { rank=same; a9; a10; output; }
+    a8 -> a9 -> a10 -> output;
+
+    evaluator [label="Evaluator Agent\nmAP / F1｜IoU｜faithfulness｜消融", fillcolor="#EDEDED"];
+    submit [label="Submission Adapter\n官方格式〔TBD〕", fillcolor="#E2F0D9"];
+    { rank=same; evaluator; submit; }
+    output -> evaluator -> submit;
+  }
+
+  orchestrator -> source [style=dashed, color="#7B8DA6", label="DAG dispatch", weight=20];
+  policy -> a3 [style=dashed, color="#BF9000", fontcolor="#BF9000", constraint=false];
+  policy -> a10 [style=dashed, color="#BF9000", fontcolor="#BF9000", constraint=false];
+
+  a4 -> a7 [label="detector artifact", weight=10];
+  a5 -> a9 [label="prompt / adapter", weight=10];
+  a6 -> a8 [label="RAG index", weight=10];
+
+  evaluator -> a2 [label="失敗樣本與類別缺口回饋", color="#C55A11", fontcolor="#C55A11", style=dashed, constraint=false];
+}

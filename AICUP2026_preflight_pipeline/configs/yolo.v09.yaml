@@ -1,0 +1,89 @@
+model: yolo11n.pt
+# v0.9 prefers pretrained initialization. Local weights are searched first; if
+# unavailable, download is permitted by default. If download fails, the trainer
+# falls back to the vendored architecture and clearly records scratch mode.
+pretrained_policy: preferred
+model_fallback: configs/yolo11n.yaml
+
+# Two-stage curriculum: morphology/base learning then hard-class + weak-defect fine-tuning.
+phase1_epochs: 70
+phase2_epochs: 50
+imgsz: 768
+batch: 8
+workers: 4
+seed: 42
+patience: 25
+weight_decay: 0.0005
+
+# Phase 1: moderate robust augmentation.
+phase1:
+  optimizer: auto
+  hsv_h: 0.01
+  hsv_s: 0.15
+  hsv_v: 0.20
+  degrees: 2.0
+  translate: 0.05
+  scale: 0.18
+  shear: 0.0
+  perspective: 0.0002
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.35
+  mixup: 0.02
+  copy_paste: 0.0
+  close_mosaic: 10
+
+# Phase 2: protect fine line morphology while oversampled hard/weak examples dominate.
+phase2:
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.10
+  hsv_h: 0.005
+  hsv_s: 0.10
+  hsv_v: 0.15
+  degrees: 1.0
+  translate: 0.03
+  scale: 0.10
+  shear: 0.0
+  perspective: 0.0001
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.10
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 5
+
+# Dataset curriculum/export policy.
+normal_train_fraction: 0.375
+phase1_min_weak_keep: 0.55
+hard_class_repeats:
+  finger_failure: 4
+  snail_trail: 3
+  hotspot: 3
+  micro_crack: 2
+  broken_cell: 2
+weak_repeat: 2
+very_weak_keep: 0.45
+very_weak_repeat: 3
+hard_negative_repeat: 2
+hard_negative_focus:
+  - noise
+  - affine
+  - blur
+  - illumination_gradient
+  - vignetting
+  - banding
+
+# Context padding makes thin line-like targets less degenerate without changing imagery.
+annotation_context_px:
+  finger_failure: [6, 8]
+  snail_trail: [5, 6]
+  micro_crack: [4, 4]
+  solder_failure: [3, 3]
+
+# Evaluation / operating point. v0.8 scratch-50 suggested 0.15 as balanced.
+confidence_threshold: 0.15
+iou_threshold: 0.50
+normal_fpr_target: 0.05
+normal_fpr_strict_target: 0.02
+sweep_thresholds: [0.03, 0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.25, 0.30, 0.40, 0.50]
