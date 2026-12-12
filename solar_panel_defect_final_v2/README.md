@@ -89,7 +89,6 @@ The competition report can be independently reviewed using:
 
 ```text
 docs/report/REPORT_REPRODUCTION.md
-docs/report/TEAM_11320_Final_Report_EDITABLE.docx
 ```
 
 `REPORT_REPRODUCTION.md` explains where every quantitative result in the report comes from, including:
@@ -104,7 +103,7 @@ docs/report/TEAM_11320_Final_Report_EDITABLE.docx
 - Public / Private leaderboard values
 - file and artifact SHA256 checks
 
-The editable Word file is included as the current report source so an advisor can inspect or revise the report directly.
+The final report document is not included in this public repository to protect team contact information. The reproduction guide provides the evidence and procedures needed to independently review the reported results.
 
 ---
 
@@ -365,7 +364,6 @@ anomaly     = 1057
 
 ```text
 docs/report/REPORT_REPRODUCTION.md
-docs/report/TEAM_11320_Final_Report_EDITABLE.docx
 ```
 
 `REPORT_REPRODUCTION.md` 說明報告中各項量化結果的來源，包括：
@@ -380,7 +378,7 @@ docs/report/TEAM_11320_Final_Report_EDITABLE.docx
 - Public / Private leaderboard 數值
 - 檔案與 artifact SHA256 檢查
 
-目前的可編輯 Word 檔亦一併保留，讓指導老師可直接檢視或修改最終報告來源。
+為保護團隊聯絡資料，本公開儲存庫不包含最終報告文件。評審與指導老師仍可透過報告重現指南，獨立檢視報告結果所對應的證據與重現流程。
 
 ---
 

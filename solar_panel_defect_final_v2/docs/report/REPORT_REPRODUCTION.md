@@ -279,17 +279,11 @@ Private component-level scores were not supplied in the leaderboard screenshot a
 
 ---
 
-## 11. Editable Report Source
+## 11. Report Document
 
-The editable report source is:
+The final report document is not included in this public repository to protect team contact information.
 
-```text
-docs/report/TEAM_11320_Final_Report_EDITABLE.docx
-```
-
-This file follows the organizer's required section order.
-
-For final submission, export the reviewed DOCX to PDF and visually inspect all pages before upload.
+This reproduction guide documents the quantitative evidence, experimental artifacts, and procedures required to independently review the reported results.
 
 ---
 
