@@ -1,0 +1,58 @@
+{
+  "stage": "IR_PU_ABSOLUTE_CLUSTER_RANKER_v1",
+  "version": "1.0.0",
+  "status": "PASS_PU_ABSOLUTE_CLUSTER_RANKER",
+  "selected_config": {
+    "pu_weight": 0.25,
+    "C": 0.3,
+    "features": [
+      "panel_cold_offset",
+      "panel_hot_tail",
+      "panel_hot_peak",
+      "panel_internal_contrast",
+      "row_cold_offset",
+      "adjacent_hot_count",
+      "row_hot_run_length",
+      "scene_cold_rank_pct",
+      "raw_std_norm",
+      "z_std",
+      "grad_q95",
+      "z_center_ring_delta",
+      "z_pos_frac_2",
+      "z_pos_energy",
+      "z_q95",
+      "z_q99"
+    ]
+  },
+  "oof_preregistered_metrics": {
+    "trusted_auc": 0.9660719186928866,
+    "labeled_scene_rank_median": 1.0,
+    "singleton_top3_recall": 0.9150485436893204
+  },
+  "test_stability": {
+    "median_pairwise_spearman": 0.9967734629965603,
+    "median_top1000_jaccard": 0.9398934093485551,
+    "n_models": 5
+  },
+  "score_domain_auc_directionfree": 0.5331483565097066,
+  "gates": {
+    "converges": true,
+    "trusted_auc_ge_0_75": true,
+    "labeled_scene_rank_median_ge_0_70": true,
+    "test_spearman_ge_0_95": true,
+    "test_top1000_jaccard_ge_0_75": true,
+    "score_domain_auc_directionfree_le_0_80": true,
+    "no_test_labels_used": true,
+    "no_public_feedback_used_in_fitting": true,
+    "train_fixed_k_f1_is_not_a_gate": true
+  },
+  "next_stage_authorized": true,
+  "recommended_next_stage": "build threshold/tie-breakpoint candidates from score_pu using general rule only",
+  "public_authorized": false,
+  "safety": {
+    "no_test_labels_used": true,
+    "no_public_feedback_used_in_fitting": true,
+    "no_submission_json_generated": true,
+    "manual_review_labels_used": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "historical benchmark evidence; not fresh inference",
+  "evidence_archive_sha256": "90656390caebd2e899d539219b38f94fd17a1babcf19f178b06a7b4435439f2a",
+  "date": "2026-12-11",
+  "images": {
+    "EO": 696,
+    "IR": 696
+  },
+  "base": {
+    "objects": 63005,
+    "anomalies": 460,
+    "empty_reasons": 460,
+    "wall_seconds": 86.78,
+    "gpu_samples": 391,
+    "gpu_peak_total_mib": 3215,
+    "gpu_baseline_mib": 461,
+    "gpu_peak_util_percent": 94,
+    "sha256": "4f41555a08c931360bc52816bf2200e59042b73b3248bcfef5567bb8110e621b"
+  },
+  "replay": {
+    "wall_seconds": 1.6,
+    "sha256": "8e9ff4f4819474e8f785d6cd9a017f6cdb7171f0761649c9c0964cb59ddedf9a"
+  },
+  "detector_training_seconds": {
+    "EO": 7607.34,
+    "IR": 997.725
+  },
+  "full_pipeline": "HOLD",
+  "competition_compliance": "HOLD"
+}

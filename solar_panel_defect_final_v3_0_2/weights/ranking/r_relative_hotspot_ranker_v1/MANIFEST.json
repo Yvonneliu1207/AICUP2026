@@ -1,0 +1,73 @@
+{
+  "stage": "R_RELATIVE_HOTSPOT_RANKER_v1",
+  "version": "1.0.0",
+  "python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "input": {
+    "path": "/home/user/work/aicup_solar_defect/experiments/ir_canonical_scene_residual_dataset_v1/CANONICAL_RESIDUAL_FEATURES.csv",
+    "sha256": "4bd033307859a2f403e9030051625ea6737612834c30aefb0ebfd9c61d5d56d6"
+  },
+  "pareto_readout": {
+    "path": "/home/user/work/aicup_solar_defect/experiments/ir_canonical_scene_rank_pareto_audit_v1/READOUT.json",
+    "sha256": "0fd01bb838e318a491c179d8d8dd482ebe9eacf080296c83375c53b6014b63c5"
+  },
+  "parameters": {
+    "input": "/home/user/work/aicup_solar_defect/experiments/ir_canonical_scene_residual_dataset_v1/CANONICAL_RESIDUAL_FEATURES.csv",
+    "pareto_readout": "/home/user/work/aicup_solar_defect/experiments/ir_canonical_scene_rank_pareto_audit_v1/READOUT.json",
+    "out_dir": "/home/user/work/aicup_solar_defect/experiments/r_relative_hotspot_ranker_v1",
+    "expect_train": 26664,
+    "expect_test": 28195,
+    "expect_positives": 444,
+    "robustz_clip": 8.0,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "acquisition_clusters": 5,
+    "min_acq_positive_scenes": 3,
+    "test_top_k": 515,
+    "gate_target_recall": 0.95,
+    "seed": 9300,
+    "min_oof_f1": 0.990991,
+    "min_pairwise": 0.98,
+    "min_worst_acq_pairwise": 0.75,
+    "min_test_spearman": 0.85,
+    "min_test_topk_jaccard": 0.85,
+    "max_normal_scene_fpr": 0.25,
+    "max_score_domain_auc": 0.75,
+    "precheck": false,
+    "overwrite": true
+  },
+  "core_features": [
+    "raw_std",
+    "z_std",
+    "grad_q95",
+    "z_center_ring_delta"
+  ],
+  "model_features": [
+    "rank__raw_std",
+    "rz__raw_std",
+    "rank__z_std",
+    "rz__z_std",
+    "rank__grad_q95",
+    "rz__grad_q95",
+    "rank__z_center_ring_delta",
+    "rz__z_center_ring_delta"
+  ],
+  "outputs": [
+    "PRECHECK.json",
+    "ACQUISITION_SCENE_CLUSTERS.csv",
+    "ACQUISITION_CLUSTER_META.json",
+    "NESTED_CONFIG_AUDIT.csv",
+    "FINAL_CONFIG_SELECTION.csv",
+    "OOF_PANEL_PREDICTIONS.csv",
+    "SCENE_GATE_OOF.csv",
+    "ACQUISITION_CLUSTER_AUDIT_UNGATED.csv",
+    "ACQUISITION_CLUSTER_AUDIT_GATED.csv",
+    "TEST_SCENE_GATE_SCORES.csv",
+    "TEST_SPLIT_SCORES.csv",
+    "TEST_STABILITY_PAIRWISE.csv",
+    "FINAL_TEST_SCORES.csv",
+    "FINAL_MODEL.pkl",
+    "READOUT.json",
+    "MANIFEST.json"
+  ]
+}

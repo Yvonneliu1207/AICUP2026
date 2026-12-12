@@ -1,0 +1,28 @@
+{
+  "status": "SOURCE_RECOVERED_STATIC_ONLY",
+  "source_pins": {
+    "IR_TRAIN_PU_ANNOTATION_AUDIT_v1.py": "999f1a8e2be44d4c725c5030644d6355aeadae96bfa76ca73c1cd69ee967339f",
+    "run_IR_TRAIN_PU_ANNOTATION_AUDIT_v1.sh": "4455df53e0e197dee2fe7d7aaabc241ae5ff0cbbe57c0340109d011318fa8e4c",
+    "IR_PU_ABSOLUTE_CLUSTER_RANKER_v1.py": "32967afc39933e8b173e4e96d959aeaa0b2db5fdefa5d8ea74431a271600df80"
+  },
+  "original_launcher_archived": true,
+  "baseline_files": 76,
+  "zip_delta": {
+    "excluded_cache": "src/core/__pycache__/crop_utils.cpython-311.pyc",
+    "cache_sha256": "3347e569d5185e51cba107f19e8bfa75558944d8bd927b638866903870abdf42",
+    "matched_zip_files": 75
+  },
+  "competition_compliance": "HOLD",
+  "full_image_to_final": "HOLD",
+  "missing_historical_artifacts": [
+    "GOLDEN",
+    "FULL701",
+    "CHAMPION",
+    "CROSSWALK",
+    "FEATURES",
+    "TRAIN_INDEX",
+    "TEST_INDEX",
+    "SCORES",
+    "REASONS"
+  ]
+}

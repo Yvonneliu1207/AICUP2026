@@ -1,0 +1,44 @@
+{
+  "stage": "IR_PU_ABS_CLUSTER_LOCAL_SEARCH_BUILD_v1",
+  "version": "1.0.0",
+  "python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "parameters": {
+    "golden_json": "/home/user/work/aicup_solar_defect/experiments/ir_hotspot_k_expansion_audit_v1_0_3/public_A_GOLDEN_K1000/SUBMISSION_HOTSPOT_KEXP_A_GOLDEN_K1000.json",
+    "full701_json": "/home/user/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_top1000_submission_build_v1/SUBMISSION_PU_ABS_CLUSTER_TOP1000_READY.json",
+    "champion_json": "/home/user/work/aicup_solar_defect/experiments/ir_drp_next3_singletons_build_v1/SUBMISSION_DRP_NEXT3_SINGLETON_MINCHAMP_READY.json",
+    "abs20_json": "/home/user/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_tomorrow3_build_v1/SUBMISSION_B_CHAMPION_ABS20_K1004_READY.json",
+    "crosswalk_csv": "/home/user/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_top1000_submission_build_v1/ANCHOR_MODEL_CROSSWALK.csv",
+    "out_dir": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_abs19_21_22_v1",
+    "expect_golden_sha256": "3c782dbf917d4fd444d8017676e40f3433baf8ce6ec1bf20681e1504afde11a5",
+    "expect_full701_sha256": "cf758b7e12ce93524851387ad43c5db5edb8455c91a6e66b60ec98067619b926",
+    "expect_champion_sha256": "45658c1a803bde4c5929cff9ae55134ac094115ef0a98fbe1fc8ca512ddd78c1",
+    "expect_abs20_sha256": "2cba276dff4e2e3ed6f81f2a8d3a43cd9145d7b3b55048aa43cec9b8d7eddc10",
+    "score_col": "auto",
+    "checker": "/home/user/work/solar_2026/9_16_train_set/make_submission.py",
+    "test_images": "/home/user/work/aicup_solar_defect/experiments/sub19_k6/test_images.csv",
+    "precheck": false,
+    "overwrite": true
+  },
+  "inputs": {
+    "golden": "3c782dbf917d4fd444d8017676e40f3433baf8ce6ec1bf20681e1504afde11a5",
+    "full701": "cf758b7e12ce93524851387ad43c5db5edb8455c91a6e66b60ec98067619b926",
+    "champion": "45658c1a803bde4c5929cff9ae55134ac094115ef0a98fbe1fc8ca512ddd78c1",
+    "abs20": "2cba276dff4e2e3ed6f81f2a8d3a43cd9145d7b3b55048aa43cec9b8d7eddc10",
+    "crosswalk": "92c188acd100df5ef9ab5f3256c3740d7a9cca5da01e9d4e66d3924f22d46420"
+  },
+  "outputs": {
+    "SUBMISSION_A_CHAMPION_ABS21_K1004_READY.json": {
+      "path": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_abs19_21_22_v1/SUBMISSION_A_CHAMPION_ABS21_K1004_READY.json",
+      "sha256": "ee4bbf64273df4cca075d24af1903b42083f128cd7521af9d3a39a19e785733e"
+    },
+    "SUBMISSION_B_CHAMPION_ABS19_K1004_READY.json": {
+      "path": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_abs19_21_22_v1/SUBMISSION_B_CHAMPION_ABS19_K1004_READY.json",
+      "sha256": "f8c11b25730a35fcc3f797c604ee221eef50a4e63fe4d37b1afb261d81536727"
+    },
+    "SUBMISSION_C_CHAMPION_ABS22_K1004_READY.json": {
+      "path": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_abs19_21_22_v1/SUBMISSION_C_CHAMPION_ABS22_K1004_READY.json",
+      "sha256": "3e95c0bbecbc615f69f1ec2e2df9e0a1d28246e2d964c14c7bb3f346197b6514"
+    }
+  }
+}

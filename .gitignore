@@ -40,3 +40,23 @@ report_case_mining_*/
 # Temporary
 *.tmp
 *.bak
+
+# AI CUP private documents
+*.docx
+*OFFICIAL*.pdf
+*PRIVATE*.pdf
+*PRIVATE*.tar.gz
+AICUP2026_PRIVATE_AUDIT/
+
+# Local credentials and runtime files
+.DS_Store
+__MACOSX/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+
+# Release ZIP
+AI_CUP_2026_Solar_Code_FINAL_v3_0_2_CANDIDATE.zip
