@@ -1,0 +1,106 @@
+{
+  "stage": "R_RELATIVE_HOTSPOT_RANKER_v1",
+  "version": "1.0.0",
+  "selected_scoring_variant": "ungated",
+  "final_config": {
+    "C": 0.3,
+    "point_weight": 0.25,
+    "pair_neg_per_pos": 8,
+    "point_neg_ratio": 4
+  },
+  "ungated": {
+    "fixed_k": {
+      "k": 444,
+      "tp": 177,
+      "fp": 267,
+      "fn": 267,
+      "precision": 0.39864864864864863,
+      "recall": 0.39864864864864863,
+      "f1": 0.3986486486486487
+    },
+    "pairwise": {
+      "auc": 0.9850890672130215,
+      "pairs": 17571,
+      "positive_scenes": 428
+    },
+    "worst_acquisition_pairwise": 0.9782608695652174
+  },
+  "gated": {
+    "fixed_k": {
+      "k": 444,
+      "tp": 52,
+      "fp": 392,
+      "fn": 392,
+      "precision": 0.11711711711711711,
+      "recall": 0.11711711711711711,
+      "f1": 0.11711711711711711
+    },
+    "pairwise": {
+      "auc": 0.9850890672130215,
+      "pairs": 17571,
+      "positive_scenes": 428
+    },
+    "worst_acquisition_pairwise": 0.9782608695652174
+  },
+  "selected": {
+    "fixed_k": {
+      "k": 444,
+      "tp": 177,
+      "fp": 267,
+      "fn": 267,
+      "precision": 0.39864864864864863,
+      "recall": 0.39864864864864863,
+      "f1": 0.3986486486486487
+    },
+    "pairwise": {
+      "auc": 0.9850890672130215,
+      "pairs": 17571,
+      "positive_scenes": 428
+    },
+    "worst_acquisition_pairwise": 0.9782608695652174,
+    "score_domain_auc_direction_free": 0.5033546203529734
+  },
+  "scene_gate": {
+    "normal_scene_count": 618,
+    "positive_scene_count": 428,
+    "normal_score_max_q95": 0.9998190773141469,
+    "normal_score_max_q99": 0.9999703582174008,
+    "positive_score_max_q05": 0.8395238002665633,
+    "auc": 0.8225244230711068,
+    "threshold_at_target_recall": 0.17352506403364948,
+    "positive_scene_recall": 0.9509345794392523,
+    "normal_scene_fpr": 0.7265372168284789,
+    "target_recall": 0.95
+  },
+  "test_stability": {
+    "n_pairs": 10,
+    "median_spearman": 0.9979229179509281,
+    "min_spearman": 0.993699285687978,
+    "median_topk_jaccard": 0.8899337083909893,
+    "min_topk_jaccard": 0.7789291882556131,
+    "topk": 515
+  },
+  "gates": {
+    "oof_fixedk_f1": false,
+    "within_scene_pairwise": true,
+    "worst_acquisition_pairwise": true,
+    "test_median_spearman": true,
+    "test_median_topk_jaccard": true,
+    "normal_scene_gate": false,
+    "score_domain_auc": true
+  },
+  "gate_thresholds": {
+    "min_oof_f1": 0.990991,
+    "min_pairwise": 0.98,
+    "min_worst_acq_pairwise": 0.75,
+    "min_test_spearman": 0.85,
+    "min_test_topk_jaccard": 0.85,
+    "gate_target_recall": 0.95,
+    "max_normal_scene_fpr": 0.25,
+    "max_score_domain_auc": 0.75
+  },
+  "status": "HOLD_RELATIVE_RANKER_GATES",
+  "next_stage_authorized": false,
+  "public_authorized": false,
+  "public_authorized_reason": "Offline ranker development only; no Public submission authorization in this stage."
+}

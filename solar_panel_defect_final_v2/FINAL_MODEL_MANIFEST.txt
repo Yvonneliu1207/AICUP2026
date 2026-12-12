@@ -1,0 +1,17 @@
+AI CUP 2026 SOLAR - FINAL MODEL MANIFEST
+========================================
+
+EO_DETECTOR=weights/detector/EO_yolo11s-obb-3_best.pt
+EO_DETECTOR_SHA256=4ca89a2d4725b5d6a260585b0788d4652a029d933b577cdd9b3cbd0591a347fe
+EO_IMGSZ=1536
+
+IR_DETECTOR=weights/detector/IR_yolo11s-obb_best.pt
+IR_DETECTOR_SHA256=050f3aa8bd07e71d072e1f4ee502167089854553c7ccad92790e3c7db168225c
+IR_IMGSZ=640
+
+EO_CLASSIFIER=weights/classifier/clf_EO_v08.pt
+IR_CLASSIFIER=weights/classifier/clf_IR_sim.pt
+IR_GRAYSCALE=true
+
+FINAL_SUBMISSION=final_submission/FINAL_SUBMISSION.json
+FINAL_SUBMISSION_SHA256=8e9ff4f4819474e8f785d6cd9a017f6cdb7171f0761649c9c0964cb59ddedf9a

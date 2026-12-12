@@ -1,0 +1,25 @@
+{
+  "stage": "IR_PU_ABSOLUTE_CLUSTER_RANKER_v1",
+  "version": "1.0.0",
+  "parameters": {
+    "features": "/home/user/work/aicup_solar_defect/experiments/ir_canonical_scene_residual_dataset_v1/CANONICAL_RESIDUAL_FEATURES.csv",
+    "out_dir": "/home/user/work/aicup_solar_defect/experiments/ir_pu_absolute_cluster_ranker_v1",
+    "scale_floor": 1.0,
+    "folds": 5,
+    "seed": 9401,
+    "pu_weights": "0,0.05,0.10,0.25",
+    "Cs": "0.03,0.1,0.3",
+    "authorize_retrain": true,
+    "precheck": false
+  },
+  "outputs": [
+    "CONFIG_SELECTION.csv",
+    "FINAL_MODEL.pkl",
+    "FINAL_TEST_SCORES.csv",
+    "FOLD_METRICS.csv",
+    "MODEL_CARD.json",
+    "OOF_PANEL_SCORES.csv",
+    "PRECHECK.json",
+    "READOUT.json"
+  ]
+}

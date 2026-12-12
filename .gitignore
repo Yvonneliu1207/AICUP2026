@@ -1,0 +1,42 @@
+# Runtime / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Virtual environments and secrets
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local datasets
+train/
+test/
+data/
+dataset/
+datasets/
+yolo_dataset_EO/
+yolo_dataset_IR/
+crops_EO*/
+crops_IR*/
+
+# Local experiment/runtime output
+runs/
+wandb/
+runtime_benchmark_*/
+classifier_runtime_final_*/
+classifier_training_benchmark_*/
+report_case_mining_*/
+
+# Temporary
+*.tmp
+*.bak

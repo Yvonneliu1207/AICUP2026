@@ -1,0 +1,208 @@
+{
+  "version": "CROSS_19_20_21_v1",
+  "common_base": {
+    "name": "ABS18_K1004",
+    "file": "/home/user/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_build_v1/SUBMISSION_C_CHAMPION_ABS18_K1004_READY.json",
+    "sha256": "e51efea6f178c1ae5a790482044ed66cf8d4a350b7c4f46d28092c27c91581aa"
+  },
+  "anchors": {
+    "ABS19": {
+      "file": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_abs19_21_22_v1/SUBMISSION_B_CHAMPION_ABS19_K1004_READY.json",
+      "sha256": "f8c11b25730a35fcc3f797c604ee221eef50a4e63fe4d37b1afb261d81536727"
+    },
+    "ABS20": {
+      "file": "/home/user/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_tomorrow3_build_v1/SUBMISSION_B_CHAMPION_ABS20_K1004_READY.json",
+      "sha256": "2cba276dff4e2e3ed6f81f2a8d3a43cd9145d7b3b55048aa43cec9b8d7eddc10"
+    },
+    "ABS21": {
+      "file": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_abs_cluster_local_search_abs19_21_22_v1/SUBMISSION_A_CHAMPION_ABS21_K1004_READY.json",
+      "sha256": "ee4bbf64273df4cca075d24af1903b42083f128cd7521af9d3a39a19e785733e"
+    }
+  },
+  "components": {
+    "ADD19": {
+      "image_key": "test/IR/image/test_645.jpg",
+      "obj_index": 71,
+      "transition": [
+        "label",
+        "solar_panel",
+        "hotspot"
+      ]
+    },
+    "REMOVE19": {
+      "image_key": "test/IR/image/test_195.jpg",
+      "obj_index": 6,
+      "transition": [
+        "label",
+        "hotspot",
+        "solar_panel"
+      ]
+    },
+    "ADD20": {
+      "image_key": "test/IR/image/test_255.jpg",
+      "obj_index": 45,
+      "transition": [
+        "label",
+        "solar_panel",
+        "hotspot"
+      ]
+    },
+    "REMOVE20": {
+      "image_key": "test/IR/image/test_358.jpg",
+      "obj_index": 40,
+      "transition": [
+        "label",
+        "hotspot",
+        "solar_panel"
+      ]
+    },
+    "ADD21": {
+      "image_key": "test/IR/image/test_129.jpg",
+      "obj_index": 43,
+      "transition": [
+        "label",
+        "solar_panel",
+        "hotspot"
+      ]
+    },
+    "REMOVE21": {
+      "image_key": "test/IR/image/test_553.jpg",
+      "obj_index": 7,
+      "transition": [
+        "label",
+        "hotspot",
+        "solar_panel"
+      ]
+    }
+  },
+  "outputs": {
+    "A_ADD19_REMOVE20": {
+      "file": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_cross_19_20_21_v1/SUBMISSION_A_CROSS_ADD19_REMOVE20_K1004_READY.json",
+      "sha256": "3b7ffdb04591eaaee048d76a962177964a5642134b9a8787efaa874160043c27",
+      "counts": {
+        "hotspot": 1004,
+        "solar_panel": 64126,
+        "crack": 53,
+        "objects": 65183,
+        "anomaly": 1057
+      },
+      "changed_objects_vs_abs18": 2,
+      "positions": [
+        {
+          "image_key": "test/IR/image/test_358.jpg",
+          "obj_index": 40,
+          "transition": [
+            "label",
+            "hotspot",
+            "solar_panel"
+          ]
+        },
+        {
+          "image_key": "test/IR/image/test_645.jpg",
+          "obj_index": 71,
+          "transition": [
+            "label",
+            "solar_panel",
+            "hotspot"
+          ]
+        }
+      ]
+    },
+    "B_ADD20_REMOVE19": {
+      "file": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_cross_19_20_21_v1/SUBMISSION_B_CROSS_ADD20_REMOVE19_K1004_READY.json",
+      "sha256": "7d77e953423011a732a88011f630a8f29846a0f91a2029da8a85e10979171513",
+      "counts": {
+        "hotspot": 1004,
+        "solar_panel": 64126,
+        "crack": 53,
+        "objects": 65183,
+        "anomaly": 1057
+      },
+      "changed_objects_vs_abs18": 2,
+      "positions": [
+        {
+          "image_key": "test/IR/image/test_195.jpg",
+          "obj_index": 6,
+          "transition": [
+            "label",
+            "hotspot",
+            "solar_panel"
+          ]
+        },
+        {
+          "image_key": "test/IR/image/test_255.jpg",
+          "obj_index": 45,
+          "transition": [
+            "label",
+            "solar_panel",
+            "hotspot"
+          ]
+        }
+      ]
+    },
+    "C_ADD19_REMOVE21": {
+      "file": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_cross_19_20_21_v1/SUBMISSION_C_CROSS_ADD19_REMOVE21_K1004_READY.json",
+      "sha256": "6349e16775d8df687a7c29593fb90b187b7a02ef6aa625e89e2e2ad1c71b79b3",
+      "counts": {
+        "hotspot": 1004,
+        "solar_panel": 64126,
+        "crack": 53,
+        "objects": 65183,
+        "anomaly": 1057
+      },
+      "changed_objects_vs_abs18": 2,
+      "positions": [
+        {
+          "image_key": "test/IR/image/test_553.jpg",
+          "obj_index": 7,
+          "transition": [
+            "label",
+            "hotspot",
+            "solar_panel"
+          ]
+        },
+        {
+          "image_key": "test/IR/image/test_645.jpg",
+          "obj_index": 71,
+          "transition": [
+            "label",
+            "solar_panel",
+            "hotspot"
+          ]
+        }
+      ]
+    },
+    "D_ADD21_REMOVE19": {
+      "file": "/home/owner/work/aicup_solar_defect/experiments/ir_pu_cross_19_20_21_v1/SUBMISSION_D_CROSS_ADD21_REMOVE19_K1004_READY.json",
+      "sha256": "8e9ff4f4819474e8f785d6cd9a017f6cdb7171f0761649c9c0964cb59ddedf9a",
+      "counts": {
+        "hotspot": 1004,
+        "solar_panel": 64126,
+        "crack": 53,
+        "objects": 65183,
+        "anomaly": 1057
+      },
+      "changed_objects_vs_abs18": 2,
+      "positions": [
+        {
+          "image_key": "test/IR/image/test_129.jpg",
+          "obj_index": 43,
+          "transition": [
+            "label",
+            "solar_panel",
+            "hotspot"
+          ]
+        },
+        {
+          "image_key": "test/IR/image/test_195.jpg",
+          "obj_index": 6,
+          "transition": [
+            "label",
+            "hotspot",
+            "solar_panel"
+          ]
+        }
+      ]
+    }
+  }
+}

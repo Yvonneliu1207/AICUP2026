@@ -1,0 +1,13 @@
+# ---- 深度學習框架 ----
+# RTX 50 系列(Blackwell/sm_120)請「另外」用 cu128 index 安裝 torch，勿用預設 PyPI：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# 預設 PyPI 會抓到 cu130 版，需要更新的驅動、否則 torch.cuda.is_available()==False。
+
+ultralytics>=8.3.0
+timm>=1.0.0          # Stage 2 分類器(v0.3)
+torchvision          # 分類器資料增強/ImageFolder；用 cu128 index 與 torch 一起裝
+numpy<2              # 釘 1.x：NumPy 2.x 與用 1.x 編譯的 matplotlib 衝突，會導致 import 失敗
+opencv-python-headless
+pillow
+matplotlib
+bert-score    # 選用:optimize_reason_bertscore.py 的 BERTScore 後端(lang=zh 會下載中文 BERT)
