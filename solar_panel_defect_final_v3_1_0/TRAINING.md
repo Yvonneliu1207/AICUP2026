@@ -181,6 +181,19 @@ bash "$PKG/run_inference_template.sh" "$TEST_ROOT" "$BASE_OUT/base_submission.js
 - 交付保存歷史來源、權重與中間資料；單一指令已在 Ubuntu 新解壓目錄成功生成 byte-exact Final JSON。全新環境、異機安裝與完整 Detector/Classifier 重訓尚未驗證。
 - 最後結果依賴歷史 Geometry、GOLDEN、CHAMPION、EO 結果與根因配置，不是完全獨立的原始影像到最後結果推論。部分早期 EO、Visual KNN、DRP、合成色彩驗證程式與 SUBMISSION_27 尚未完整恢復；原始影像缺少歷史內容 SHA256 清冊。
 - 歷史候選選取曾使用 Public Leaderboard 回饋，包括個別物件成員的選取決策；最終 1,004 個 hotspot 採相同代表根因句。重現保留這些歷史決策，沒有新的模型選擇或競賽提交，不將固定文字描述為逐影像生成的根因。
-- 官方格式檢查及本地 SHA256 一致不代表競賽合規已獲認定。完整歷史訓練、競賽合規及公開再散布授權仍待確認。
+- 官方格式檢查及本地 SHA256 一致不代表競賽合規已獲認定。完整歷史訓練尚未完全驗證；公開授權已由團隊確認，競賽合規仍以主辦單位審查為準。
 
 完整證據：`config/detector/`、`environment/`、`provenance/`、`historical_evidence/`、`delivery_v3_1_0/`（位於內層程式封包）。本文件為交付補充說明，不修改任何歷史程式或權重。
+
+
+## 8. 正式程式碼下載 / Final package download
+
+- [TEAM_11320_Source_Code.zip](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+
+請下載並解壓完整 ZIP，再依第 1、2 節執行。
+
+開發後期固定熱斑代表根因文字的目的為控制實驗變因，
+個別化根因生成及語意品質驗證列為未來研究方向。
+
+公開授權已由團隊確認；本文件更新取代歷史封包內
+開發階段的發布狀態說明，不改變歷史模型與預測結果。

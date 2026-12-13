@@ -2,7 +2,7 @@
 
 ## Reproduce the final submission
 
-This package preserves the original source, weights and historical intermediate data. Prepare the two Python environments described below, and the official train/test directories containing `IR/image`. From this directory run:
+This package preserves the original source, weights and historical intermediate data. Prepare the two Python environments described below, and the official train/test directories containing `IR/image`. Download and extract the complete v3.1.0 ZIP. From the extracted TEAM_11320_Source_Code directory run:
 
 ```bash
 bash reproduce_submission.sh --train-root /path/to/train --test-root /path/to/test --output ./output
@@ -18,8 +18,30 @@ Linux, Python 3.11.17. The two validated environments are `aicup_a0` (NumPy 1.26
 
 ## Method and limitations
 
-YOLO11-OBB detects panels; EO crop classification detects cracks; IR scene-relative features and ranking detect hotspots. The historical final postprocessing uses preserved intermediates and recorded Public Leaderboard feedback, including object-membership decisions. All final hotspot reasons use a fixed representative sentence. This is historical reproduction, not independent raw EO/IR image-to-final inference. Some early text/EO/DRP builders and complete training reproduction remain missing or unverified. Crosswalk mapping and scores match, with geometry tolerance 1e-4; strict intermediate CSV byte identity remains HOLD. Historical image hashes are unavailable. The official checker tests format, not competition compliance. Public redistribution and compliance remain HOLD; this is a private review candidate.
+YOLO11-OBB detects panels; EO crop classification detects cracks; IR scene-relative features and ranking detect hotspots. The historical final postprocessing uses preserved intermediates and recorded Public Leaderboard feedback, including object-membership decisions. All final hotspot reasons use a fixed representative sentence. This is historical reproduction, not independent raw EO/IR image-to-final inference. Some early text/EO/DRP builders and complete training reproduction remain missing or unverified. Crosswalk mapping and scores match, with geometry tolerance 1e-4; strict intermediate CSV byte identity has not been established. Historical image hashes are unavailable. The official checker tests format, not competition compliance. Public distribution has been approved by the team. Competition compliance remains subject to organizer review.
 
 Original training/inference sources and configs: `solar_panel_defect_final_v3_1_0/src/`, `config/`, `weights/`, `environment/` (relative to that directory). Existing base inference entry: `run_inference_template.sh` within that package; it does not reproduce the historical final by itself. Detailed evidence and limitations are under `historical_evidence/` and `delivery_v3_1_0/`. The new wrapper delegates to the unchanged WP718B replay engine; it has no new model-selection algorithm.
 
-Optional offline checks: `bash reproduce_submission.sh --mode historical --output ./historical_output` uses packaged intermediate data (no images or fits); `--mode frozen` only replays frozen final artifacts. Neither substitutes for the default integrated mode. Keep private data and evidence out of public repositories until permissions are resolved.
+Optional offline checks: `bash reproduce_submission.sh --mode historical --output ./historical_output` uses packaged intermediate data (no images or fits); `--mode frozen` only replays frozen final artifacts. Neither substitutes for the default integrated mode.
+
+
+## Download
+
+- [Final v3.1.0 ZIP](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+- [Training guide](TRAINING.md)
+
+The commands require the complete extracted ZIP.
+
+## Future Work
+
+During later development, hotspot reason text was held
+constant to reduce experimental variables affecting JSON
+validation, text evaluation and visual model development.
+
+Future work includes image-specific root-cause generation,
+visual-semantic consistency verification, independent JSON
+validation, cross-scene generalization and complete
+image-to-final inference.
+
+Current public documentation supersedes archived
+development-stage distribution status descriptions.
