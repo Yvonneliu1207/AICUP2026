@@ -28,7 +28,7 @@ YOLO11-OBB 定位太陽能板，EO 裁切影像分類裂損，IR 場景相對特
 
 ## 正式程式碼下載
 
-- [v3.1.0 完整 ZIP](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+- [v3.1.0 完整 ZIP](https://github.com/Yvonneliu1207/AICUP2026/releases/download/solar-v3.1.0-final/TEAM_11320_Source_Code.zip)
 - [TRAINING.md 訓練說明](TRAINING.md)
 
 請下載並解壓完整 ZIP 後執行，
@@ -49,3 +49,14 @@ YOLO11-OBB 定位太陽能板，EO 裁切影像分類裂損，IR 場景相對特
 5. 完整影像至最終結果的自動化推論。
 
 目前公開操作說明已取代歷史文件中的開發階段發布狀態。
+
+
+## Backup Download / 備援下載
+
+- [Git LFS ZIP](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+
+The GitHub Release ZIP is the primary download.
+Both files have the same SHA256.
+
+GitHub Release 為主要下載管道，
+Git LFS 為備援下載管道。

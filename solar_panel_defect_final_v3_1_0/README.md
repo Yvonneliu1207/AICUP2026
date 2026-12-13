@@ -27,7 +27,7 @@ Optional offline checks: `bash reproduce_submission.sh --mode historical --outpu
 
 ## Download
 
-- [Final v3.1.0 ZIP](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+- [Final v3.1.0 ZIP](https://github.com/Yvonneliu1207/AICUP2026/releases/download/solar-v3.1.0-final/TEAM_11320_Source_Code.zip)
 - [Training guide](TRAINING.md)
 
 The commands require the complete extracted ZIP.
@@ -45,3 +45,14 @@ image-to-final inference.
 
 Current public documentation supersedes archived
 development-stage distribution status descriptions.
+
+
+## Backup Download / 備援下載
+
+- [Git LFS ZIP](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+
+The GitHub Release ZIP is the primary download.
+Both files have the same SHA256.
+
+GitHub Release 為主要下載管道，
+Git LFS 為備援下載管道。

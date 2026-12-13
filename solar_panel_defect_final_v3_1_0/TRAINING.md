@@ -188,7 +188,7 @@ bash "$PKG/run_inference_template.sh" "$TEST_ROOT" "$BASE_OUT/base_submission.js
 
 ## 8. 正式程式碼下載 / Final package download
 
-- [TEAM_11320_Source_Code.zip](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+- [TEAM_11320_Source_Code.zip](https://github.com/Yvonneliu1207/AICUP2026/releases/download/solar-v3.1.0-final/TEAM_11320_Source_Code.zip)
 
 請下載並解壓完整 ZIP，再依第 1、2 節執行。
 
@@ -197,3 +197,14 @@ bash "$PKG/run_inference_template.sh" "$TEST_ROOT" "$BASE_OUT/base_submission.js
 
 公開授權已由團隊確認；本文件更新取代歷史封包內
 開發階段的發布狀態說明，不改變歷史模型與預測結果。
+
+
+## Backup Download / 備援下載
+
+- [Git LFS ZIP](https://media.githubusercontent.com/media/Yvonneliu1207/AICUP2026/edfee174be128130eb98a49dd018301d12fbbbf9/releases/v3.1.0/TEAM_11320_Source_Code.zip)
+
+The GitHub Release ZIP is the primary download.
+Both files have the same SHA256.
+
+GitHub Release 為主要下載管道，
+Git LFS 為備援下載管道。
